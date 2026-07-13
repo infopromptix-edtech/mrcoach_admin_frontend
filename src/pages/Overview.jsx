@@ -26,20 +26,34 @@ export default function Overview() {
     totalClients: 0,
     topServices: [],
     cityDensity: [],
-    modeDistribution: []
+    modeDistribution: [],
+    trendData: []
   });
   const [recentBookings, setRecentBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [timeRange, setTimeRange] = useState('7days');
+  const [startDate, setStartDate] = useState('');
+  const [endDate, setEndDate] = useState('');
+  const [startMonth, setStartMonth] = useState('');
+  const [endMonth, setEndMonth] = useState('');
 
   useEffect(() => {
     const fetchDashboardData = async () => {
       try {
         setLoading(true);
-        const overviewResponse = await axios.get(`${window.API_BASE_URL}/api/admin/overview?range=${timeRange}`);
+        let url = `${window.API_BASE_URL}/api/admin/overview?range=${timeRange}`;
+        if (timeRange === 'custom') {
+          if (startDate) url += `&startDate=${startDate}`;
+          if (endDate) url += `&endDate=${endDate}`;
+        } else if (timeRange === 'monthRange') {
+          if (startMonth) url += `&startMonth=${startMonth}`;
+          if (endMonth) url += `&endMonth=${endMonth}`;
+        }
+
+        const overviewResponse = await axios.get(url);
         const { 
           totalClients, totalBookings, totalEnquiries, paidDemos, totalRevenue,
-          topServices, cityDensity, modeDistribution 
+          topServices, cityDensity, modeDistribution, trendData 
         } = overviewResponse.data;
 
         const bookingsResponse = await axios.get(`${window.API_BASE_URL}/api/admin/bookings`);
@@ -53,7 +67,8 @@ export default function Overview() {
           totalClients,
           topServices: topServices || [],
           cityDensity: cityDensity || [],
-          modeDistribution: modeDistribution || []
+          modeDistribution: modeDistribution || [],
+          trendData: trendData || []
         });
 
         // Get 4 most recent
@@ -66,25 +81,80 @@ export default function Overview() {
       }
     };
     fetchDashboardData();
-  }, [timeRange]);
+  }, [timeRange, startDate, endDate, startMonth, endMonth]);
 
   return (
     <div className="p-8">
-      <div className="flex justify-between items-end mb-8">
+      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-6 mb-8 pb-6 border-b border-borderLine">
         <div>
           <h1 className="text-2xl font-bold text-textMain mb-1">Overview Dashboard</h1>
           <p className="text-textMuted text-sm">Welcome back. Here's what's happening today.</p>
         </div>
-        <select
-          value={timeRange}
-          onChange={(e) => setTimeRange(e.target.value)}
-          className="text-sm bg-surfaceLight px-4 py-2 rounded-lg border border-borderLine text-textMuted outline-none cursor-pointer hover:border-primary/50 transition-colors"
-        >
-          <option value="7days">Last 7 Days</option>
-          <option value="month">Last Month</option>
-          <option value="year">This Year</option>
-          <option value="all">All Time</option>
-        </select>
+        
+        <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-col gap-1">
+            <span className="text-[10px] uppercase font-bold text-textMuted/60 tracking-wider">Range Preset</span>
+            <select
+              value={timeRange}
+              onChange={(e) => setTimeRange(e.target.value)}
+              className="text-sm bg-surfaceLight px-4 py-2.5 rounded-lg border border-borderLine text-textMain outline-none cursor-pointer hover:border-primary/50 transition-colors font-medium"
+            >
+              <option value="today">Today</option>
+              <option value="7days">Last 7 Days</option>
+              <option value="month">Last Month (30 Days)</option>
+              <option value="year">This Year</option>
+              <option value="custom">Custom Date Range</option>
+              <option value="monthRange">Custom Month Range</option>
+              <option value="all">All Time</option>
+            </select>
+          </div>
+
+          {timeRange === 'custom' && (
+            <>
+              <div className="flex flex-col gap-1">
+                <span className="text-[10px] uppercase font-bold text-textMuted/60 tracking-wider">Start Date</span>
+                <input
+                  type="date"
+                  value={startDate}
+                  onChange={(e) => setStartDate(e.target.value)}
+                  className="text-sm bg-surfaceLight px-3 py-2 rounded-lg border border-borderLine text-textMain outline-none hover:border-primary/50 transition-colors font-medium"
+                />
+              </div>
+              <div className="flex flex-col gap-1">
+                <span className="text-[10px] uppercase font-bold text-textMuted/60 tracking-wider">End Date</span>
+                <input
+                  type="date"
+                  value={endDate}
+                  onChange={(e) => setEndDate(e.target.value)}
+                  className="text-sm bg-surfaceLight px-3 py-2 rounded-lg border border-borderLine text-textMain outline-none hover:border-primary/50 transition-colors font-medium"
+                />
+              </div>
+            </>
+          )}
+
+          {timeRange === 'monthRange' && (
+            <>
+              <div className="flex flex-col gap-1">
+                <span className="text-[10px] uppercase font-bold text-textMuted/60 tracking-wider">Start Month</span>
+                <input
+                  type="month"
+                  value={startMonth}
+                  onChange={(e) => setStartMonth(e.target.value)}
+                  className="text-sm bg-surfaceLight px-3 py-2 rounded-lg border border-borderLine text-textMain outline-none hover:border-primary/50 transition-colors font-medium"
+                />
+              </div>
+              <div className="flex flex-col gap-1">
+                <span className="text-[10px] uppercase font-bold text-textMuted/60 tracking-wider">End Month</span>
+                <input
+                  type="month"
+                  value={endMonth}
+                  onChange={(e) => setEndMonth(e.target.value)}
+                  className="text-sm bg-surfaceLight px-3 py-2 rounded-lg border border-borderLine text-textMain outline-none hover:border-primary/50 transition-colors font-medium"
+                />
+              </div>
+            </>
+          )}
+        </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 mb-8">
@@ -100,7 +170,7 @@ export default function Overview() {
           <h2 className="text-lg font-semibold mb-6">Revenue & Bookings Trend</h2>
           <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={data} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+              <AreaChart data={stats.trendData && stats.trendData.length > 0 ? stats.trendData : data} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                 <defs>
                   <linearGradient id="colorRevenue" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="#F5C518" stopOpacity={0.3}/>

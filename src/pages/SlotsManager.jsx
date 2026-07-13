@@ -190,7 +190,7 @@ export default function SlotsManager() {
                                 <span 
                                   key={b._id} 
                                   className="text-[10px] bg-primary/10 border border-primary/20 text-primary px-2 py-0.5 rounded"
-                                  title={`${b.userName} - ${b.userEmail}`}
+                                  title={`${b.userName} - ${b.userEmail}${b.priceRange ? ` (Budget: ${b.priceRange})` : ''}`}
                                 >
                                   {b.userName} ({b.mobileNumber})
                                 </span>

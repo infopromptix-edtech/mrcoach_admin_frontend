@@ -769,7 +769,16 @@ export default function UsersCMS() {
                                 <tr key={booking._id} className="hover:bg-surfaceLight/20">
                                   <td className="p-3">
                                     <p className="font-semibold text-textMain">{booking.serviceName}</p>
-                                    <p className="text-[10px] text-textMuted">{booking.mode}</p>
+                                    <div className="flex flex-wrap gap-1.5 mt-1">
+                                      <span className="text-[10px] uppercase border border-borderLine px-2 py-0.5 rounded text-textMuted">
+                                        {booking.mode}
+                                      </span>
+                                      {booking.priceRange && (
+                                        <span className="text-[10px] uppercase border border-primary/30 bg-primary/5 px-2 py-0.5 rounded text-primary font-medium">
+                                          {booking.priceRange}
+                                        </span>
+                                      )}
+                                    </div>
                                   </td>
                                   <td className="p-3 font-mono">
                                     <p>{new Date(booking.date).toLocaleDateString()}</p>
