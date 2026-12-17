@@ -77,6 +77,12 @@ export default function ProductsCMS() {
     }
   };
 
+  const getImageUrl = (url) => {
+    if (!url) return '';
+    if (url.startsWith('http')) return url;
+    return `${window.API_BASE_URL}${url}`;
+  };
+
   const handleImageUpload = async (productId, file) => {
     if (!file) return;
     setUploadingId(productId);
@@ -88,7 +94,7 @@ export default function ProductsCMS() {
         headers: { 'Content-Type': 'multipart/form-data' }
       });
       
-      const imageUrl = uploadRes.data.url;
+      const imageUrl = uploadRes.data.imageUrl;
 
       await axios.put(`${window.API_BASE_URL}/api/admin/products/${productId}`, {
         imageUrl
@@ -198,7 +204,7 @@ export default function ProductsCMS() {
             <div key={product._id} className="glass rounded-2xl overflow-hidden border border-borderLine/50 flex flex-col">
               <div className="relative aspect-video bg-surfaceLight/50 flex items-center justify-center border-b border-borderLine/50">
                 {product.imageUrl ? (
-                  <img src={`${window.API_BASE_URL}${product.imageUrl}`} alt={product.title} className="w-full h-full object-cover" />
+                  <img src={getImageUrl(product.imageUrl)} alt={product.title} className="w-full h-full object-cover" />
                 ) : (
                   <Package className="w-12 h-12 text-textMuted/50" />
                 )}

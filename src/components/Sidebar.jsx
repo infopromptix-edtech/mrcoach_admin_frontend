@@ -1,5 +1,5 @@
 import { NavLink, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, Users, User, CalendarDays, Settings, Image as ImageIcon, Box, LogOut, Gift, Bell, Sliders, Library, Ticket } from 'lucide-react';
+import { LayoutDashboard, Users, User, CalendarDays, Settings, Image as ImageIcon, Box, LogOut, Gift, Bell, Sliders, Library, Ticket, UserCheck, Footprints } from 'lucide-react';
 import clsx from 'clsx';
 
 const navItems = [
@@ -9,11 +9,13 @@ const navItems = [
   { icon: Ticket, label: 'Event Bookings', path: '/event-bookings' },
   { icon: ImageIcon, label: 'Services CMS', path: '/services' },
   { icon: ImageIcon, label: 'Homepage Services', path: '/homepage-services' },
+  { icon: UserCheck, label: 'Coaches CMS', path: '/coaches' },
   { icon: Sliders, label: 'Home Carousel CMS', path: '/carousel' },
   { icon: Library, label: 'Service Media CMS', path: '/service-media' },
   { icon: CalendarDays, label: 'Slots', path: '/slots' },
   { icon: Box, label: 'Products', path: '/products' },
   { icon: Gift, label: 'Rewards CMS', path: '/rewards' },
+  { icon: Gift, label: 'Community Challenges', path: '/community-challenges' },
   { icon: Bell, label: 'Notifications CMS', path: '/notifications' },
   { icon: Settings, label: 'Settings', path: '/settings' },
 ];

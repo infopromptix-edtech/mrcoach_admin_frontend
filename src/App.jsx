@@ -10,9 +10,11 @@ import HomepageServicesCMS from './pages/HomepageServicesCMS';
 import SlotsManager from './pages/SlotsManager';
 import ProductsCMS from './pages/ProductsCMS';
 import RewardsCMS from './pages/RewardsCMS';
+import CommunityChallengesCMS from './pages/CommunityChallengesCMS';
 import NotificationsCMS from './pages/NotificationsCMS';
 import HomeCarouselCMS from './pages/HomeCarouselCMS';
 import ServiceMediaCMS from './pages/ServiceMediaCMS';
+import CoachesCMS from './pages/CoachesCMS';
 import Settings from './pages/Settings';
 import Login from './pages/Login';
 
@@ -43,7 +45,9 @@ function App() {
           <Route path="/homepage-services" element={<HomepageServicesCMS />} />
           <Route path="/slots" element={<SlotsManager />} />
           <Route path="/products" element={<ProductsCMS />} />
+          <Route path="/coaches" element={<CoachesCMS />} />
           <Route path="/rewards" element={<RewardsCMS />} />
+          <Route path="/community-challenges" element={<CommunityChallengesCMS />} />
           <Route path="/notifications" element={<NotificationsCMS />} />
           <Route path="/carousel" element={<HomeCarouselCMS />} />
           <Route path="/service-media" element={<ServiceMediaCMS />} />
